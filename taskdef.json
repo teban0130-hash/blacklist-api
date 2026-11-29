@@ -15,10 +15,12 @@
       "environment": [
         { "name": "RDS_HOSTNAME", "value": "<DB_HOST>" },
         { "name": "RDS_PORT", "value": "5432" },
-        { "name": "RDS_DB_NAME", "value": "blacklist" }
+        { "name": "RDS_DB_NAME", "value": "blacklist" },
+        { "name": "NEW_RELIC_APP_NAME", "value": "blacklist-api-cloud" }
       ],
       "secrets": [
         { "name": "AUTH_TOKEN", "valueFrom": "<AUTH_SECRET_ARN>" },
+        { "name": "NEW_RELIC_LICENSE_KEY", "valueFrom": "<NEW_RELIC_SECRET_ARN>" },
         { "name": "RDS_USERNAME", "valueFrom": "<DB_SECRET_ARN>:username::" },
         { "name": "RDS_PASSWORD", "valueFrom": "<DB_SECRET_ARN>:password::" }
       ],

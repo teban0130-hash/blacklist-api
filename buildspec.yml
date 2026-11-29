@@ -2,7 +2,7 @@ version: 0.2
 
 # Variables que define el proyecto de CodeBuild (infra/ci-pipeline.yaml):
 #   AWS_ACCOUNT_ID, AWS_DEFAULT_REGION, ECR_REPOSITORY_URI, DB_HOST,
-#   DB_SECRET_ARN, AUTH_SECRET_ARN
+#   DB_SECRET_ARN, AUTH_SECRET_ARN, NEW_RELIC_SECRET_ARN
 
 phases:
   install:
@@ -30,7 +30,7 @@ phases:
       # Archivo que lee CodeDeploy para reemplazar <IMAGE1_NAME> en taskdef.json
       - printf '{"ImageURI":"%s"}' "${ECR_REPOSITORY_URI}:${IMAGE_TAG}" > imageDetail.json
       # Completa los datos del ambiente en la definición de tarea
-      - sed -i -e "s|<ACCOUNT_ID>|${AWS_ACCOUNT_ID}|g" -e "s|<REGION>|${AWS_DEFAULT_REGION}|g" -e "s|<DB_HOST>|${DB_HOST}|g" -e "s|<DB_SECRET_ARN>|${DB_SECRET_ARN}|g" -e "s|<AUTH_SECRET_ARN>|${AUTH_SECRET_ARN}|g" taskdef.json
+      - sed -i -e "s|<ACCOUNT_ID>|${AWS_ACCOUNT_ID}|g" -e "s|<REGION>|${AWS_DEFAULT_REGION}|g" -e "s|<DB_HOST>|${DB_HOST}|g" -e "s|<DB_SECRET_ARN>|${DB_SECRET_ARN}|g" -e "s|<AUTH_SECRET_ARN>|${AUTH_SECRET_ARN}|g" -e "s|<NEW_RELIC_SECRET_ARN>|${NEW_RELIC_SECRET_ARN}|g" taskdef.json
 
 # Resultados de pruebas y cobertura visibles en la consola de CodeBuild (pestaña Reports)
 reports:

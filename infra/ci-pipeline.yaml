@@ -34,6 +34,9 @@ Parameters:
   AuthSecretArn:
     Type: String
     Description: ARN del secreto del token (output AuthSecretArn de fargate-stack).
+  NewRelicSecretArn:
+    Type: String
+    Description: ARN del parametro SSM de New Relic (output NewRelicSecretArn de fargate-stack).
   CodeDeployApplicationName:
     Type: String
     Default: blacklist-api-cd
@@ -162,6 +165,8 @@ Resources:
             Value: !Ref DBSecretArn
           - Name: AUTH_SECRET_ARN
             Value: !Ref AuthSecretArn
+          - Name: NEW_RELIC_SECRET_ARN
+            Value: !Ref NewRelicSecretArn
       LogsConfig:
         CloudWatchLogs:
           Status: ENABLED

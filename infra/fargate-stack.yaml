@@ -32,6 +32,11 @@ Parameters:
     NoEcho: true
     MinLength: 16
     Description: Token Bearer que exige la API. Se guarda en Secrets Manager.
+  NewRelicLicenseKey:
+    Type: String
+    NoEcho: true
+    MinLength: 40
+    Description: License key (INGEST - LICENSE) de New Relic. Se guarda en SSM Parameter Store.
   ImageTag:
     Type: String
     Default: latest
@@ -59,6 +64,16 @@ Resources:
     Properties:
       Name: !Sub "${ProjectName}/auth-token"
       SecretString: !Ref AuthToken
+
+  # ---------------- License key de New Relic ----------------
+  # AWS Academy no permite KMS, por eso no se usa Secrets Manager ni SecureString:
+  # el acceso al parametro lo restringe IAM (solo el rol de ejecucion lo lee)
+  NewRelicSecret:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: !Sub "/${ProjectName}/newrelic-license-key"
+      Type: String
+      Value: !Ref NewRelicLicenseKey
 
   # ---------------- Seguridad ----------------
   AlbSecurityGroup:
@@ -204,6 +219,9 @@ Resources:
                 Resource:
                   - !Ref AuthSecret
                   - !Ref DBSecretArn
+              - Effect: Allow
+                Action: ssm:GetParameters
+                Resource: !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${NewRelicSecret}"
 
   # Rol de la aplicacion (no necesita permisos adicionales)
   TaskRole:
@@ -365,3 +383,6 @@ Outputs:
     Value: !GetAtt CodeDeployRole.Arn
   AuthSecretArn:
     Value: !Ref AuthSecret
+  NewRelicSecretArn:
+    Description: ARN del parametro SSM con la license key de New Relic
+    Value: !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${NewRelicSecret}"
